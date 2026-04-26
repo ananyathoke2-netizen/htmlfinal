@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dropdown Example</title>
+</head>
+
+<body>
+
+<h2>Select Your City</h2>
+
+<form>
+
+<select id="city" onchange="showCity()">
+
+<option value="">--Select City--</option>
+<option value="Mumbai">Mumbai</option>
+<option value="Pune">Pune</option>
+<option value="Delhi">Delhi</option>
+<option value="Bangalore">Bangalore</option>
+
+</select>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+
+function showCity() {
+
+    var city = document.getElementById("city").value;
+
+    document.getElementById("result").innerHTML =
+    "You selected: " + city;
+}
+
+</script>
+
+</body>
+</html>

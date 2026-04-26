@@ -1,0 +1,136 @@
+
+#creating and delecting session php 
+
+
+<?php
+// Start session
+session_start();
+
+// Create session
+$_SESSION["username"] = "Riya";
+echo "Session Created: " . $_SESSION["username"];
+
+// Delete session
+session_unset();     // Unset all session variables
+session_destroy();   // Destroy the session
+
+echo "<br>Session Deleted";
+?> 
+then while turn on apache on xampp then open http://localhost/session.php
+
+
+
+    #insert or extract,delect,update php_check_syntax
+    dp.php
+        <?php
+$conn = new mysqli("localhost","root","","mdm");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
+
+
+    #insert_form.html
+    <!DOCTYPE html>
+<html>
+<body>
+
+<form action="insert.php" method="POST">
+
+Username:<br>
+<input name="username" required><br><br>
+
+Email:<br>
+<input name="email" required><br><br>
+
+Password:<br>
+<input type="password" name="password" required><br><br>
+
+<button type="submit">Insert</button>
+
+</form>
+
+<br>
+<a href="view.php">View Data</a>
+
+</body>
+</html>
+
+
+
+
+#insert.php
+<?php
+include "db.php";
+
+$username=$_POST['username'];
+$email=$_POST['email'];
+$password=$_POST['password'];
+
+$sql="INSERT INTO std(username,email,password)
+VALUES('$username','$email','$password')";
+
+if($conn->query($sql))
+{
+ echo "Inserted Successfully<br>";
+ echo "<a href='view.php'>View Data</a>";
+}
+else
+{
+ echo "Error";
+}
+?>
+
+
+
+#view.php
+<?php
+include "db.php";
+
+$result=$conn->query("SELECT * FROM std");
+?>
+
+<h2>Student Records</h2>
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+
+<?php while($row=$result->fetch_assoc()){ ?>
+
+<tr>
+<td><?php echo $row['id']; ?></td>
+<td><?php echo $row['username']; ?></td>
+<td><?php echo $row['email']; ?></td>
+
+<td>
+<a href="delete.php?id=<?php echo $row['id']; ?>">
+Delete
+</a>
+</td>
+
+</tr>
+
+<?php } ?>
+
+</table>
+
+<br>
+<a href="insert_form.html">Add New Record</a>
+
+#delete.php
+
+<?php
+include "db.php";
+
+$id=$_GET['id'];
+
+$conn->query("DELETE FROM std WHERE id=$id");
+
+header("Location:view.php");
+?>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Manager</title>
+</head>
+
+<body>
+
+<h2>Simple Task Manager</h2>
+
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+<script>
+
+function addTask() {
+
+    var taskText = document.getElementById("task").value;
+
+    if(taskText == ""){
+        alert("Enter task first!");
+        return;
+    }
+
+    var li = document.createElement("li");
+    li.textContent = taskText;
+
+    document.getElementById("taskList").appendChild(li);
+
+    document.getElementById("task").value = "";
+}
+
+</script>
+
+</body>
+</html>

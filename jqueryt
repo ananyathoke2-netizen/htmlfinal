@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>jQuery Effects</title>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<body>
+
+<h2>jQuery Effects Example</h2>
+
+<button id="hide">Hide</button>
+<button id="show">Show</button>
+<button id="toggle">Toggle</button>
+<button id="animate">Animate</button>
+
+<br><br>
+
+<div id="box"
+style="width:200px;height:100px;background-color:skyblue;">
+Hello Student
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+    $("#hide").click(function(){
+        $("#box").hide();
+    });
+
+    $("#show").click(function(){
+        $("#box").show();
+    });
+
+    $("#toggle").click(function(){
+        $("#box").toggle();
+    });
+
+    $("#animate").click(function(){
+        $("#box").animate({
+            width:'300px',
+            height:'150px'
+        });
+    });
+
+});
+
+</script>
+
+</body>
+</html>

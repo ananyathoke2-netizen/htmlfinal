@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<?xml-stylesheet type="text/xsl" href="student.xsl"?>
+
+<students>
+    <student>
+        <name>Ananya</name>
+        <branch>AIML</branch>
+        <marks>85</marks>
+    </student>
+
+    <student>
+        <name>Rahul</name>
+        <branch>Computer</branch>
+        <marks>78</marks>
+    </student>
+
+    <student>
+        <name>Sneha</name>
+        <branch>IT</branch>
+        <marks>90</marks>
+    </student>
+</students>
